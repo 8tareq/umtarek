@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معمل أم طارق للحلويات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            border-right: 5px solid #8B4513;
+        }
+        
+        .header h1 {
+            color: #8B4513;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        
+        .header h3 {
+            color: #D2691E;
+            font-weight: normal;
+        }
+        
+        .libya-flag {
+            background: linear-gradient(to bottom, #e70013 33%, #000000 33%, #000000 66%, #ffffff 66%);
+            width: 80px;
+            height: 48px;
+            margin: 5px auto;
+            border-radius: 5px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tab.active {
+            background: #8B4513;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tab:hover {
+            transform: translateY(-2px);
+        }
+        
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #8B4513;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #8B4513;
+        }
+        
+        .btn {
+            background: #8B4513;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #D2691E;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background: #229954;
+        }
+        
+        .btn-info {
+            background: #3498db;
+        }
+        
+        .btn-info:hover {
+            background: #2980b9;
+        }
+        
+        .btn-warning {
+            background: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+        
+        th {
+            background: #8B4513;
+            color: white;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .summary-box {
+            background: #fdf5e6;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 5px solid #8B4513;
+        }
+        
+        .summary-box h3 {
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .total-cost {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .profit-box {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .ingredient-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .ingredient-name {
+            width: 120px;
+            font-weight: bold;
+            color: #8B4513;
+        }
+        
+        .ingredient-input {
+            flex: 1;
+        }
+        
+        .ingredient-price {
+            width: 80px;
+            color: #666;
+        }
+        
+        .available-badge {
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .currency-badge {
+            background: #f39c12;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+        
+        .stock-table {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .ingredient-row {
+                flex-wrap: wrap;
+            }
+            
+            .ingredient-name {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="libya-flag"></div>
+            <h1>🍰 معمل أم طارق للحلويات 🍪</h1>
+            <h3>بسم الله الرحمن الرحيم - الدينار الليبي <span class="currency-badge">د.ل</span></h3>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('purchases')">📦 المشتريات</button>
+            <button class="tab" onclick="showTab('basbousa')">🍮 البسبوسة</button>
+            <button class="tab" onclick="showTab('cake')">🍰 الكيك</button>
+            <button class="tab" onclick="showTab('reports')">📊 التقرير</button>
+        </div>
+        
+        <!-- ==================== شاشة المشتريات ==================== -->
+        <div id="purchases" class="content" style="display: block;">
+            <h2 style="margin-bottom: 20px; color: #8B4513;">📦 إضافة مشتريات جديدة</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="form-group">
+                        <label>اختر المكون:</label>
+                        <select id="purchaseIngSelect">
+                            <option value="">-- اختر من القائمة --</option>
+                            <option value="قشطة">قشطة</option>
+                            <option value="كاكاو">كاكاو</option>
+                            <option value="بيض">بيض</option>
+                            <option value="سكر">سكر</option>
+                            <option value="فانيليا">فانيليا</option>
+                            <option value="نسكافي">نسكافي</option>
+                            <option value="زيت">زيت</option>
+                            <option value="سميد">سميد</option>
+                            <option value="بيكمبودر">بيكمبودر</option>
+                            <option value="حليب باكو">حليب باكو</option>
+                            <option value="حليب مجفف">حليب مجفف</option>
+                            <option value="حليب حكة">حليب حكة</option>
+                            <option value="دقيق">دقيق</option>
+                            <option value="جوز هند">جوز هند</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>أو كتابة مكون جديد:</label>
+                        <input type="text" id="purchaseNewIng" placeholder="اكتب اسم المكون الجديد">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الكمية (كجم):</label>
+                        <input type="number" id="purchaseQty" step="0.001" min="0" placeholder="مثال: 1 أو 0.5" inputmode="decimal">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>التكلفة الإجمالية (د.ل):</label>
+                        <input type="number" id="purchaseCost" step="0.01" min="0" placeholder="كم دفعت؟" inputmode="decimal">
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="addPurchase()">➕ إضافة المشتريات</button>
+                    <button class="btn btn-info" onclick="loadSampleIngredients()">🔄 تحميل المكونات الأساسية</button>
+                </div>
+                
+                <div>
+                    <h3 style="color: #8B4513; margin-bottom: 15px;">📋 المخزون الحالي</h3>
+                    <div class="stock-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المكون</th>
+                                    <th>الكمية</th>
+                                    <th>سعر الكيلو</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ingredientsTable">
+                                <!-- تملأ بالجافاسكربت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== شاشة البسبوسة ==================== -->
+        <div id="basbousa" class="content" style="display: none;">
+            <h2 style="margin-bottom: 20px; color: #8B4513;">🍮 تكوين وبيع البسبوسة</h2>
+            
+            <div class="grid-2">
+                <!-- الجانب الأيمن: تكوين البسبوسة -->
+                <div>
+                    <h3 style="color: #8B4513; margin-bottom: 15px;">🥘 تكوين بسبوسة جديدة</h3>
+                    <div id="basbousaIngredientsList">
+                        <!-- المكونات تتحط هنا بالجافاسكربت -->
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" onclick="saveBasbousa()">🍮 تكوين بسبوسة</button>
+                        <button class="btn btn-info" onclick="repeatLastBasbousa()">🔄 نفس الكمية</button>
+                    </div>
+                    
+                    <div class="summary-box">
+                        <h3>📊 ملخص التكوين</h3>
+                        <p>عدد الوحدات: <span id="basbousaUnits">1</span></p>
+                        <p class="total-cost">التكلفة الإجمالية: <span id="basbousaTotalCost">0</span> د.ل</p>
+                        <p>تكلفة الوحدة: <span id="basbousaUnitCost">0</span> د.ل</p>
+                    </div>
+                </div>
+                
+                <!-- الجانب الأيسر: البيع -->
+                <div style="background: #fdf5e6; padding: 15px; border-radius: 10px;">
+                    <h3 style="color: #8B4513; margin-bottom: 15px;">💰 بيع البسبوسة</h3>
+                    
+                    <div class="stock-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>الوحدات</th>
+                                    <th>تكلفة الوحدة</th>
+                                    <th>متوفر</th>
+                                </tr>
+                            </thead>
+                            <tbody id="basbousaStock">
+                                <!-- المنتجات الجاهزة تظهر هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>اختر المنتج:</label>
+                        <select id="basbousaSellSelect" onchange="calculateBasbousaProfit()">
+                            <option value="">-- اختر --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الكمية للبيع:</label>
+                        <input type="number" id="basbousaSellQty" min="1" value="1" inputmode="numeric" onchange="calculateBasbousaProfit()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>سعر البيع للوحدة (د.ل):</label>
+                        <input type="number" id="basbousaSellPrice" step="0.01" min="0" onchange="calculateBasbousaProfit()">
+                    </div>
+                    
+                    <div class="profit-box" id="basbousaProfit">
+                        0 د.ل
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="sellBasbousa()" style="width: 100%;">💰 تسجيل البيع</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== شاشة الكيك ==================== -->
+        <div id="cake" class="content" style="display: none;">
+            <h2 style="margin-bottom: 20px; color: #8B4513;">🍰 تكوين وبيع الكيك</h2>
+            
+            <div class="grid-2">
+                <!-- الجانب الأيمن: تكوين الكيك -->
+                <div>
+                    <h3 style="color: #8B4513; margin-bottom: 15px;">🥘 تكوين كيك جديدة</h3>
+                    <div id="cakeIngredientsList">
+                        <!-- المكونات تتحط هنا بالجافاسكربت -->
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" onclick="saveCake()">🍰 تكوين كيك</button>
+                        <button class="btn btn-info" onclick="repeatLastCake()">🔄 نفس الكمية</button>
+                    </div>
+                    
+                    <div class="summary-box">
+                        <h3>📊 ملخص التكوين</h3>
+                        <p>عدد الوحدات: <span id="cakeUnits">1</span></p>
+                        <p class="total-cost">التكلفة الإجمالية: <span id="cakeTotalCost">0</span> د.ل</p>
+                        <p>تكلفة الوحدة: <span id="cakeUnitCost">0</span> د.ل</p>
+                    </div>
+                </div>
+                
+                <!-- الجانب الأيسر: البيع -->
+                <div style="background: #fdf5e6; padding: 15px; border-radius: 10px;">
+                    <h3 style="color: #8B4513; margin-bottom: 15px;">💰 بيع الكيك</h3>
+                    
+                    <div class="stock-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>الوحدات</th>
+                                    <th>تكلفة الوحدة</th>
+                                    <th>متوفر</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cakeStock">
+                                <!-- المنتجات الجاهزة تظهر هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>اختر المنتج:</label>
+                        <select id="cakeSellSelect" onchange="calculateCakeProfit()">
+                            <option value="">-- اختر --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الكمية للبيع:</label>
+                        <input type="number" id="cakeSellQty" min="1" value="1" inputmode="numeric" onchange="calculateCakeProfit()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>سعر البيع للوحدة (د.ل):</label>
+                        <input type="number" id="cakeSellPrice" step="0.01" min="0" onchange="calculateCakeProfit()">
+                    </div>
+                    
+                    <div class="profit-box" id="cakeProfit">
+                        0 د.ل
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="sellCake()" style="width: 100%;">💰 تسجيل البيع</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== شاشة التقرير ==================== -->
+        <div id="reports" class="content" style="display: none;">
+            <h2 style="margin-bottom: 20px; color: #8B4513;">📊 التقرير الشامل</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="summary-box">
+                        <h3>📦 إجمالي المشتريات</h3>
+                        <p class="total-cost" id="totalPurchases">0 د.ل</p>
+                    </div>
+                    
+                    <h3 style="margin: 20px 0 10px;">📋 سجل المشتريات</h3>
+                    <div class="stock-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>المكون</th>
+                                    <th>الكمية</th>
+                                    <th>التكلفة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchasesHistory">
+                                <!-- تملأ بالجافاسكربت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="summary-box">
+                        <h3>💰 إجمالي المبيعات</h3>
+                        <p class="total-cost" id="totalSales">0 د.ل</p>
+                    </div>
+                    
+                    <div class="summary-box" style="background: #27ae60; color: white;">
+                        <h3 style="color: white;">💵 صافي الربح</h3>
+                        <p style="font-size: 2em; font-weight: bold;" id="netProfit">0 د.ل</p>
+                    </div>
+                    
+                    <h3 style="margin: 20px 0 10px;">📋 سجل المبيعات</h3>
+                    <div class="stock-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>المنتج</th>
+                                    <th>الكمية</th>
+                                    <th>الربح</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesHistory">
+                                <!-- تملأ بالجافاسكربت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <button class="btn btn-warning" onclick="clearAllData()">🗑️ مسح كل البيانات</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ==================== هيكل البيانات ====================
+        let ingredients = JSON.parse(localStorage.getItem('ingredients')) || [];
+        let finishedProducts = JSON.parse(localStorage.getItem('finishedProducts')) || [];
+        let purchases = JSON.parse(localStorage.getItem('purchases')) || [];
+        let sales = JSON.parse(localStorage.getItem('sales')) || [];
+        
+        // آخر الكميات المستخدمة للتكرار
+        let lastBasbousaQuantities = {};
+        let lastCakeQuantities = {};
+        
+        // المكونات الأساسية
+        const basbousaIngredients = ['قشطة', 'كاكاو', 'بيض', 'سكر', 'فانيليا', 'نسكافي', 'زيت', 'سميد', 'بيكمبودر'];
+        const cakeIngredients = ['بيض', 'حليب باكو', 'حليب مجفف', 'حليب حكة', 'فانيليا', 'سكر', 'كاكاو', 'دقيق', 'زيت', 'بيكمبودر'];
+        
+        // ==================== التهيئة ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            updateIngredientsTable();
+            renderBasbousaIngredients();
+            renderCakeIngredients();
+            updateBasbousaStock();
+            updateCakeStock();
+            updateBasbousaSellSelect();
+            updateCakeSellSelect();
+            updateReports();
+        });
+        
+        // ==================== التبويبات ====================
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(content => content.style.display = 'none');
+            
+            document.querySelector(`[onclick="showTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(tabName).style.display = 'block';
+            
+            // تحديث البيانات حسب التبويب
+            if (tabName === 'purchases') {
+                updateIngredientsTable();
+            } else if (tabName === 'basbousa') {
+                renderBasbousaIngredients();
+                updateBasbousaStock();
+                updateBasbousaSellSelect();
+            } else if (tabName === 'cake') {
+                renderCakeIngredients();
+                updateCakeStock();
+                updateCakeSellSelect();
+            } else if (tabName === 'reports') {
+                updateReports();
+            }
+        }
+        
+        // ==================== المشتريات ====================
+        function addPurchase() {
+            const selectIng = document.getElementById('purchaseIngSelect').value;
+            const newIng = document.getElementById('purchaseNewIng').value.trim();
+            const qty = parseFloat(document.getElementById('purchaseQty').value) || 0;
+            const cost = parseFloat(document.getElementById('purchaseCost').value) || 0;
+            
+            let name = selectIng || newIng;
+            
+            if (!name) {
+                alert('❌ الرجاء اختيار أو كتابة اسم المكون');
+                return;
+            }
+            
+            if (qty <= 0) {
+                alert('❌ الرجاء إدخال كمية صحيحة');
+                return;
+            }
+            
+            if (cost <= 0) {
+                alert('❌ الرجاء إدخال تكلفة صحيحة');
+                return;
+            }
+            
+            // إضافة أو تحديث المخزون
+            const existingIng = ingredients.find(i => i.name === name);
+            if (existingIng) {
+                existingIng.quantity += qty;
+                existingIng.cost += cost;
+            } else {
+                ingredients.push({ name, quantity: qty, cost });
+            }
+            
+            // تسجيل المشتريات
+            purchases.push({
+                date: new Date().toISOString(),
+                ingredient: name,
+                quantity: qty,
+                cost: cost
+            });
+            
+            saveData();
+            updateIngredientsTable();
+            
+            // مسح الحقول
+            document.getElementById('purchaseIngSelect').value = '';
+            document.getElementById('purchaseNewIng').value = '';
+            document.getElementById('purchaseQty').value = '';
+            document.getElementById('purchaseCost').value = '';
+            
+            alert('✅ تم إضافة المشتريات بنجاح');
+        }
+        
+        function loadSampleIngredients() {
+            const allIngredients = [...new Set([...basbousaIngredients, ...cakeIngredients])];
+            
+            allIngredients.forEach(name => {
+                if (!ingredients.find(i => i.name === name)) {
+                    ingredients.push({ name, quantity: 0, cost: 0 });
+                }
+            });
+            
+            saveData();
+            updateIngredientsTable();
+            renderBasbousaIngredients();
+            renderCakeIngredients();
+            alert('✅ تم تحميل المكونات الأساسية');
+        }
+        
+        function updateIngredientsTable() {
+            const tbody = document.getElementById('ingredientsTable');
+            tbody.innerHTML = '';
+            
+            if (ingredients.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="padding: 20px;">لا توجد مكونات</td></tr>';
+                return;
+            }
+            
+            ingredients.sort((a, b) => a.name.localeCompare(b.name)).forEach(ing => {
+                const pricePerKg = ing.quantity > 0 ? (ing.cost / ing.quantity).toFixed(2) : 0;
+                const statusClass = ing.quantity < 1 ? 'warning' : '';
+                
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${ing.name}</td>
+                        <td class="${statusClass}">${ing.quantity.toFixed(3)} كجم</td>
+                        <td>${pricePerKg} د.ل</td>
+                    </tr>
+                `;
+            });
+        }
+        
+        // ==================== البسبوسة ====================
+        function renderBasbousaIngredients() {
+            const container = document.getElementById('basbousaIngredientsList');
+            container.innerHTML = '';
+            
+            basbousaIngredients.forEach(name => {
+                const ing = ingredients.find(i => i.name === name) || { quantity: 0, cost: 0 };
+                const available = ing.quantity.toFixed(3);
+                const pricePerKg = ing.quantity > 0 ? (ing.cost / ing.quantity).toFixed(2) : 0;
+                const statusClass = ing.quantity < 0.1 ? 'warning' : '';
+                
+                container.innerHTML += `
+                    <div class="ingredient-row">
+                        <span class="ingredient-name">${name}:</span>
+                        <input type="number" id="basbousa_${name}" class="ingredient-input" step="0.001" min="0" placeholder="الكمية" value="${lastBasbousaQuantities[name] || ''}" onchange="calculateBasbousaCost()" onkeyup="calculateBasbousaCost()">
+                        <span class="ingredient-price">${pricePerKg} د.ل/كجم</span>
+                        <span class="${statusClass}">(${available} كجم)</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML += `
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>عدد الوحدات المنتجة:</label>
+                    <input type="number" id="basbousaUnitsInput" min="1" value="1" onchange="calculateBasbousaCost()" onkeyup="calculateBasbousaCost()">
+                </div>
+            `;
+            
+            calculateBasbousaCost();
+        }
+        
+        function calculateBasbousaCost() {
+            let totalCost = 0;
+            const units = parseFloat(document.getElementById('basbousaUnitsInput')?.value) || 1;
+            
+            basbousaIngredients.forEach(name => {
+                const input = document.getElementById(`basbousa_${name}`);
+                if (input) {
+                    const qty = parseFloat(input.value) || 0;
+                    const ing = ingredients.find(i => i.name === name);
+                    if (ing && ing.quantity > 0 && qty > 0) {
+                        const pricePerKg = ing.cost / ing.quantity;
+                        totalCost += qty * pricePerKg;
+                    }
+                }
+            });
+            
+            document.getElementById('basbousaUnits').textContent = units;
+            document.getElementById('basbousaTotalCost').textContent = totalCost.toFixed(2);
+            document.getElementById('basbousaUnitCost').textContent = (totalCost / units).toFixed(2);
+        }
+        
+        function saveBasbousa() {
+            const units = parseFloat(document.getElementById('basbousaUnitsInput')?.value) || 1;
+            const usedIngredients = [];
+            let totalCost = 0;
+            let hasError = false;
+            
+            // التحقق من الكميات
+            basbousaIngredients.forEach(name => {
+                const input = document.getElementById(`basbousa_${name}`);
+                if (input) {
+                    const qty = parseFloat(input.value) || 0;
+                    if (qty > 0) {
+                        const ing = ingredients.find(i => i.name === name);
+                        if (!ing) {
+                            alert(`❌ المكون ${name} غير موجود في المخزون`);
+                            hasError = true;
+                            return;
+                        }
+                        if (ing.quantity < qty) {
+                            alert(`❌ كمية ${name} غير كافية!\nالمتوفر: ${ing.quantity.toFixed(3)} كجم\nالمطلوب: ${qty.toFixed(3)} كجم`);
+                            hasError = true;
+                            return;
+                        }
+                        
+                        const pricePerKg = ing.cost / ing.quantity;
+                        const itemCost = qty * pricePerKg;
+                        totalCost += itemCost;
+                        
+                        usedIngredients.push({ name, quantity: qty, cost: itemCost });
+                        
+                        // حفظ الكمية للتكرار
+                        lastBasbousaQuantities[name] = qty;
+                    }
+                }
+            });
+            
+            if (hasError) return;
+            
+            if (usedIngredients.length === 0) {
+                alert('❌ الرجاء إدخال كميات صحيحة');
+                return;
+            }
+            
+            // تحديث المخزون (تنقص الكميات)
+            usedIngredients.forEach(item => {
+                const ing = ingredients.find(i => i.name === item.name);
+                ing.quantity -= item.quantity;
+                ing.cost -= item.cost;
+            });
+            
+            // إنشاء المنتج
+            const product = {
+                id: Date.now(),
+                type: 'basbousa',
+                name: `بسبوسة ${new Date().toLocaleDateString('ar-EG')} - ${new Date().toLocaleTimeString()}`,
+                date: new Date().toISOString(),
+                units: units,
+                unitCost: totalCost / units,
+                available: units,
+                totalCost: totalCost,
+                ingredients: usedIngredients
+            };
+            
+            finishedProducts.push(product);
+            saveData();
+            
+            alert(`✅ تم تكوين البسبوسة بنجاح\nالتكلفة الإجمالية: ${totalCost.toFixed(2)} د.ل\nتكلفة الوحدة: ${(totalCost/units).toFixed(2)} د.ل`);
+            
+            // إعادة تعيين الحقول
+            renderBasbousaIngredients();
+            updateIngredientsTable();
+            updateBasbousaStock();
+            updateBasbousaSellSelect();
+            calculateBasbousaCost();
+        }
+        
+        function repeatLastBasbousa() {
+            renderBasbousaIngredients();
+            calculateBasbousaCost();
+        }
+        
+        function updateBasbousaStock() {
+            const tbody = document.getElementById('basbousaStock');
+            const basbousaProducts = finishedProducts.filter(p => p.type === 'basbousa' && p.available > 0);
+            
+            tbody.innerHTML = '';
+            if (basbousaProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="padding: 15px;">لا توجد بسبوسة جاهزة</td></tr>';
+                return;
+            }
+            
+            basbousaProducts.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
+                const date = new Date(p.date).toLocaleDateString('ar-EG');
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${date}</td>
+                        <td>${p.units}</td>
+                        <td>${p.unitCost.toFixed(2)}</td>
+                        <td style="color: ${p.available > 0 ? '#27ae60' : '#e74c3c'}; font-weight: bold;">${p.available}</td>
+                    </tr>
+                `;
+            });
+        }
+        
+        function updateBasbousaSellSelect() {
+            const select = document.getElementById('basbousaSellSelect');
+            const basbousaProducts = finishedProducts.filter(p => p.type === 'basbousa' && p.available > 0);
+            
+            select.innerHTML = '<option value="">-- اختر --</option>';
+            basbousaProducts.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
+                select.innerHTML += `<option value="${p.id}">${p.name} - ${p.unitCost.toFixed(2)} د.ل (${p.available} وحدة)</option>`;
+            });
+        }
+        
+        function calculateBasbousaProfit() {
+            const productId = document.getElementById('basbousaSellSelect').value;
+            const qty = parseFloat(document.getElementById('basbousaSellQty').value) || 1;
+            const price = parseFloat(document.getElementById('basbousaSellPrice').value) || 0;
+            
+            if (!productId) {
+                document.getElementById('basbousaProfit').textContent = '0 د.ل';
+                return;
+            }
+            
+            const product = finishedProducts.find(p => p.id == productId);
+            if (product) {
+                if (qty > product.available) {
+                    document.getElementById('basbousaProfit').textContent = '⚠️ الكمية غير متوفرة';
+                    return;
+                }
+                
+                const cost = product.unitCost * qty;
+                const revenue = price * qty;
+                const profit = revenue - cost;
+                
+                const profitColor = profit >= 0 ? '#27ae60' : '#e74c3c';
+                document.getElementById('basbousaProfit').innerHTML = `<span style="color: ${profitColor}">${profit.toFixed(2)} د.ل</span>`;
+            }
+        }
+        
+        function sellBasbousa() {
+            const productId = document.getElementById('basbousaSellSelect').value;
+            const qty = parseFloat(document.getElementById('basbousaSellQty').value) || 1;
+            const price = parseFloat(document.getElementById('basbousaSellPrice').value) || 0;
+            
+            if (!productId) {
+                alert('❌ اختر المنتج');
+                return;
+            }
+            
+            if (qty <= 0) {
+                alert('❌ أدخل كمية صحيحة');
+                return;
+            }
+            
+            if (price <= 0) {
+                alert('❌ أدخل سعر صحيح');
+                return;
+            }
+            
+            const product = finishedProducts.find(p => p.id == productId);
+            if (!product) {
+                alert('❌ المنتج غير موجود');
+                return;
+            }
+            
+            if (product.available < qty) {
+                alert(`❌ الكمية غير متوفرة!\nالمتوفر: ${product.available} وحدة`);
+                return;
+            }
+            
+            const cost = product.unitCost * qty;
+            const revenue = price * qty;
+            const profit = revenue - cost;
+            
+            // تحديث المنتج (تنقص الكمية)
+            product.available -= qty;
+            
+            // تسجيل البيع
+            sales.push({
+                date: new Date().toISOString(),
+                productType: 'basbousa',
+                productName: product.name,
+                quantity: qty,
+                unitCost: product.unitCost,
+                sellingPrice: price,
+                cost: cost,
+                revenue: revenue,
+                profit: profit
+            });
+            
+            saveData();
+            
+            alert(`✅ تم البيع بنجاح\nالربح: ${profit.toFixed(2)} د.ل`);
+            
+            // إعادة تعيين الحقول
+            document.getElementById('basbousaSellSelect').value = '';
+            document.getElementById('basbousaSellQty').value = '1';
+            document.getElementById('basbousaSellPrice').value = '';
+            document.getElementById('basbousaProfit').textContent = '0 د.ل';
+            
+            // تحديث كل شيء
+            updateBasbousaStock();
+            updateBasbousaSellSelect();
+            updateReports();
+        }
+        
+        // ==================== الكيك ====================
+        function renderCakeIngredients() {
+            const container = document.getElementById('cakeIngredientsList');
+            container.innerHTML = '';
+            
+            cakeIngredients.forEach(name => {
+                const ing = ingredients.find(i => i.name === name) || { quantity: 0, cost: 0 };
+                const available = ing.quantity.toFixed(3);
+                const pricePerKg = ing.quantity > 0 ? (ing.cost / ing.quantity).toFixed(2) : 0;
+                const statusClass = ing.quantity < 0.1 ? 'warning' : '';
+                
+                container.innerHTML += `
+                    <div class="ingredient-row">
+                        <span class="ingredient-name">${name}:</span>
+                        <input type="number" id="cake_${name}" class="ingredient-input" step="0.001" min="0" placeholder="الكمية" value="${lastCakeQuantities[name] || ''}" onchange="calculateCakeCost()" onkeyup="calculateCakeCost()">
+                        <span class="ingredient-price">${pricePerKg} د.ل/كجم</span>
+                        <span class="${statusClass}">(${available} كجم)</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML += `
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>عدد الوحدات المنتجة:</label>
+                    <input type="number" id="cakeUnitsInput" min="1" value="1" onchange="calculateCakeCost()" onkeyup="calculateCakeCost()">
+                </div>
+            `;
+            
+            calculateCakeCost();
+        }
+        
+        function calculateCakeCost() {
+            let totalCost = 0;
+            const units = parseFloat(document.getElementById('cakeUnitsInput')?.value) || 1;
+            
+            cakeIngredients.forEach(name => {
+                const input = document.getElementById(`cake_${name}`);
+                if (input) {
+                    const qty = parseFloat(input.value) || 0;
+                    const ing = ingredients.find(i => i.name === name);
+                    if (ing && ing.quantity > 0 && qty > 0) {
+                        const pricePerKg = ing.cost / ing.quantity;
+                        totalCost += qty * pricePerKg;
+                    }
+                }
+            });
+            
+            document.getElementById('cakeUnits').textContent = units;
+            document.getElementById('cakeTotalCost').textContent = totalCost.toFixed(2);
+            document.getElementById('cakeUnitCost').textContent = (totalCost / units).toFixed(2);
+        }
+        
+        function saveCake() {
+            const units = parseFloat(document.getElementById('cakeUnitsInput')?.value) || 1;
+            const usedIngredients = [];
+            let totalCost = 0;
+            let hasError = false;
+            
+            // التحقق من الكميات
+            cakeIngredients.forEach(name => {
+                const input = document.getElementById(`cake_${name}`);
+                if (input) {
+                    const qty = parseFloat(input.value) || 0;
+                    if (qty > 0) {
+                        const ing = ingredients.find(i => i.name === name);
+                        if (!ing) {
+                            alert(`❌ المكون ${name} غير موجود في المخزون`);
+                            hasError = true;
+                            return;
+                        }
+                        if (ing.quantity < qty) {
+                            alert(`❌ كمية ${name} غير كافية!\nالمتوفر: ${ing.quantity.toFixed(3)} كجم\nالمطلوب: ${qty.toFixed(3)} كجم`);
+                            hasError = true;
+                            return;
+                        }
+                        
+                        const pricePerKg = ing.cost / ing.quantity;
+                        const itemCost = qty * pricePerKg;
+                        totalCost += itemCost;
+                        
+                        usedIngredients.push({ name, quantity: qty, cost: itemCost });
+                        
+                        // حفظ الكمية للتكرار
+                        lastCakeQuantities[name] = qty;
+                    }
+                }
+            });
+            
+            if (hasError) return;
+            
+            if (usedIngredients.length === 0) {
+                alert('❌ الرجاء إدخال كميات صحيحة');
+                return;
+            }
+            
+            // تحديث المخزون (تنقص الكميات)
+            usedIngredients.forEach(item => {
+                const ing = ingredients.find(i => i.name === item.name);
+                ing.quantity -= item.quantity;
+                ing.cost -= item.cost;
+            });
+            
+            // إنشاء المنتج
+            const product = {
+                id: Date.now(),
+                type: 'cake',
+                name: `كيك ${new Date().toLocaleDateString('ar-EG')} - ${new Date().toLocaleTimeString()}`,
+                date: new Date().toISOString(),
+                units: units,
+                unitCost: totalCost / units,
+                available: units,
+                totalCost: totalCost,
+                ingredients: usedIngredients
+            };
+            
+            finishedProducts.push(product);
+            saveData();
+            
+            alert(`✅ تم تكوين الكيك بنجاح\nالتكلفة الإجمالية: ${totalCost.toFixed(2)} د.ل\nتكلفة الوحدة: ${(totalCost/units).toFixed(2)} د.ل`);
+            
+            // إعادة تعيين الحقول
+            renderCakeIngredients();
+            updateIngredientsTable();
+            updateCakeStock();
+            updateCakeSellSelect();
+            calculateCakeCost();
+        }
+        
+        function repeatLastCake() {
+            renderCakeIngredients();
+            calculateCakeCost();
+        }
+        
+        function updateCakeStock() {
+            const tbody = document.getElementById('cakeStock');
+            const cakeProducts = finishedProducts.filter(p => p.type === 'cake' && p.available > 0);
+            
+            tbody.innerHTML = '';
+            if (cakeProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="padding: 15px;">لا توجد كيك جاهزة</td></tr>';
+                return;
+            }
+            
+            cakeProducts.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
+                const date = new Date(p.date).toLocaleDateString('ar-EG');
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${date}</td>
+                        <td>${p.units}</td>
+                        <td>${p.unitCost.toFixed(2)}</td>
+                        <td style="color: ${p.available > 0 ? '#27ae60' : '#e74c3c'}; font-weight: bold;">${p.available}</td>
+                    </tr>
+                `;
+            });
+        }
+        
+        function updateCakeSellSelect() {
+            const select = document.getElementById('cakeSellSelect');
+            const cakeProducts = finishedProducts.filter(p => p.type === 'cake' && p.available > 0);
+            
+            select.innerHTML = '<option value="">-- اختر --</option>';
+            cakeProducts.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
+                select.innerHTML += `<option value="${p.id}">${p.name} - ${p.unitCost.toFixed(2)} د.ل (${p.available} وحدة)</option>`;
+            });
+        }
+        
+        function calculateCakeProfit() {
+            const productId = document.getElementById('cakeSellSelect').value;
+            const qty = parseFloat(document.getElementById('cakeSellQty').value) || 1;
+            const price = parseFloat(document.getElementById('cakeSellPrice').value) || 0;
+            
+            if (!productId) {
+                document.getElementById('cakeProfit').textContent = '0 د.ل';
+                return;
+            }
+            
+            const product = finishedProducts.find(p => p.id == productId);
+            if (product) {
+                if (qty > product.available) {
+                    document.getElementById('cakeProfit').textContent = '⚠️ الكمية غير متوفرة';
+                    return;
+                }
+                
+                const cost = product.unitCost * qty;
+                const revenue = price * qty;
+                const profit = revenue - cost;
+                
+                const profitColor = profit >= 0 ? '#27ae60' : '#e74c3c';
+                document.getElementById('cakeProfit').innerHTML = `<span style="color: ${profitColor}">${profit.toFixed(2)} د.ل</span>`;
+            }
+        }
+        
+        function sellCake() {
+            const productId = document.getElementById('cakeSellSelect').value;
+            const qty = parseFloat(document.getElementById('cakeSellQty').value) || 1;
+            const price = parseFloat(document.getElementById('cakeSellPrice').value) || 0;
+            
+            if (!productId) {
+                alert('❌ اختر المنتج');
+                return;
+            }
+            
+            if (qty <= 0) {
+                alert('❌ أدخل كمية صحيحة');
+                return;
+            }
+            
+            if (price <= 0) {
+                alert('❌ أدخل سعر صحيح');
+                return;
+            }
+            
+            const product = finishedProducts.find(p => p.id == productId);
+            if (!product) {
+                alert('❌ المنتج غير موجود');
+                return;
+            }
+            
+            if (product.available < qty) {
+                alert(`❌ الكمية غير متوفرة!\nالمتوفر: ${product.available} وحدة`);
+                return;
+            }
+            
+            const cost = product.unitCost * qty;
+            const revenue = price * qty;
+            const profit = revenue - cost;
+            
+            // تحديث المنتج (تنقص الكمية)
+            product.available -= qty;
+            
+            // تسجيل البيع
+            sales.push({
+                date: new Date().toISOString(),
+                productType: 'cake',
+                productName: product.name,
+                quantity: qty,
+                unitCost: product.unitCost,
+                sellingPrice: price,
+                cost: cost,
+                revenue: revenue,
+                profit: profit
+            });
+            
+            saveData();
+            
+            alert(`✅ تم البيع بنجاح\nالربح: ${profit.toFixed(2)} د.ل`);
+            
+            // إعادة تعيين الحقول
+            document.getElementById('cakeSellSelect').value = '';
+            document.getElementById('cakeSellQty').value = '1';
+            document.getElementById('cakeSellPrice').value = '';
+            document.getElementById('cakeProfit').textContent = '0 د.ل';
+            
+            // تحديث كل شيء
+            updateCakeStock();
+            updateCakeSellSelect();
+            updateReports();
+        }
+        
+        // ==================== التقارير ====================
+        function updateReports() {
+            // إجمالي المشتريات
+            const totalPurchasesAmount = purchases.reduce((sum, p) => sum + p.cost, 0);
+            document.getElementById('totalPurchases').textContent = totalPurchasesAmount.toFixed(2) + ' د.ل';
+            
+            // إجمالي المبيعات والربح
+            const totalSalesAmount = sales.reduce((sum, s) => sum + s.revenue, 0);
+            const totalProfit = sales.reduce((sum, s) => sum + s.profit, 0);
+            
+            document.getElementById('totalSales').textContent = totalSalesAmount.toFixed(2) + ' د.ل';
+            document.getElementById('netProfit').textContent = totalProfit.toFixed(2) + ' د.ل';
+            
+            // سجل المشتريات
+            const purchasesTbody = document.getElementById('purchasesHistory');
+            purchasesTbody.innerHTML = '';
+            if (purchases.length === 0) {
+                purchasesTbody.innerHTML = '<tr><td colspan="4" style="padding: 15px;">لا توجد مشتريات</td></tr>';
+            } else {
+                purchases.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
+                    const date = new Date(p.date).toLocaleDateString('ar-EG');
+                    purchasesTbody.innerHTML += `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${p.ingredient}</td>
+                            <td>${p.quantity.toFixed(3)} كجم</td>
+                            <td>${p.cost.toFixed(2)} د.ل</td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            // سجل المبيعات
+            const salesTbody = document.getElementById('salesHistory');
+            salesTbody.innerHTML = '';
+            if (sales.length === 0) {
+                salesTbody.innerHTML = '<tr><td colspan="4" style="padding: 15px;">لا توجد مبيعات</td></tr>';
+            } else {
+                sales.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(s => {
+                    const date = new Date(s.date).toLocaleDateString('ar-EG');
+                    const profitColor = s.profit >= 0 ? '#27ae60' : '#e74c3c';
+                    salesTbody.innerHTML += `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${s.productName}</td>
+                            <td>${s.quantity}</td>
+                            <td style="color: ${profitColor}; font-weight: bold;">${s.profit.toFixed(2)} د.ل</td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+        
+        // ==================== مسح البيانات ====================
+        function clearAllData() {
+            if (confirm('⚠️ هل أنت متأكد من مسح كل البيانات؟\nلا يمكن التراجع عن هذا الإجراء')) {
+                ingredients = [];
+                finishedProducts = [];
+                purchases = [];
+                sales = [];
+                lastBasbousaQuantities = {};
+                lastCakeQuantities = {};
+                saveData();
+                
+                updateIngredientsTable();
+                renderBasbousaIngredients();
+                renderCakeIngredients();
+                updateBasbousaStock();
+                updateCakeStock();
+                updateBasbousaSellSelect();
+                updateCakeSellSelect();
+                updateReports();
+                
+                alert('✅ تم مسح كل البيانات');
+            }
+        }
+        
+        // ==================== حفظ البيانات ====================
+        function saveData() {
+            localStorage.setItem('ingredients', JSON.stringify(ingredients));
+            localStorage.setItem('finishedProducts', JSON.stringify(finishedProducts));
+            localStorage.setItem('purchases', JSON.stringify(purchases));
+            localStorage.setItem('sales', JSON.stringify(sales));
+        }
+    </script>
+</body>
+</html>
