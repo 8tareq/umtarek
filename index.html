@@ -96,6 +96,12 @@
             gap: 20px;
         }
         
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
         .form-group {
             margin-bottom: 15px;
         }
@@ -274,8 +280,76 @@
             font-weight: bold;
         }
         
+        .filter-section {
+            background: #fdf5e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #8B4513;
+        }
+        
+        .filter-section h3 {
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+        
+        .date-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .date-input-group input {
+            flex: 1;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #8B4513;
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #8B4513;
+        }
+        
+        .stat-card .profit {
+            color: #27ae60;
+        }
+        
+        .stat-card .loss {
+            color: #e74c3c;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
         @media (max-width: 768px) {
-            .grid-2 {
+            .grid-2, .grid-3 {
                 grid-template-columns: 1fr;
             }
             
@@ -289,6 +363,10 @@
             
             .ingredient-name {
                 width: 100%;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr 1fr;
             }
         }
     </style>
@@ -516,67 +594,183 @@
             </div>
         </div>
         
-        <!-- ==================== شاشة التقرير ==================== -->
+        <!-- ==================== شاشة التقرير المطورة ==================== -->
         <div id="reports" class="content" style="display: none;">
-            <h2 style="margin-bottom: 20px; color: #8B4513;">📊 التقرير الشامل</h2>
+            <h2 style="margin-bottom: 20px; color: #8B4513;">📊 التقارير وكشف الحساب</h2>
             
-            <div class="grid-2">
-                <div>
-                    <div class="summary-box">
-                        <h3>📦 إجمالي المشتريات</h3>
-                        <p class="total-cost" id="totalPurchases">0 د.ل</p>
+            <!-- فلتر التاريخ -->
+            <div class="filter-section">
+                <h3>🔍 تصفية حسب التاريخ</h3>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>نوع التقرير:</label>
+                        <select id="reportType" onchange="updateReportFilters()">
+                            <option value="all">الكل</option>
+                            <option value="purchases">المشتريات فقط</option>
+                            <option value="sales">المبيعات فقط</option>
+                            <option value="basbousa">بسبوسة فقط</option>
+                            <option value="cake">كيك فقط</option>
+                        </select>
                     </div>
                     
-                    <h3 style="margin: 20px 0 10px;">📋 سجل المشتريات</h3>
-                    <div class="stock-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>التاريخ</th>
-                                    <th>المكون</th>
-                                    <th>الكمية</th>
-                                    <th>التكلفة</th>
-                                </tr>
-                            </thead>
-                            <tbody id="purchasesHistory">
-                                <!-- تملأ بالجافاسكربت -->
-                            </tbody>
-                        </table>
+                    <div class="form-group">
+                        <label>الفترة:</label>
+                        <select id="reportPeriod" onchange="applyDateFilter()">
+                            <option value="today">اليوم</option>
+                            <option value="yesterday">أمس</option>
+                            <option value="week">آخر 7 أيام</option>
+                            <option value="month">آخر 30 يوم</option>
+                            <option value="year">آخر سنة</option>
+                            <option value="custom">تخصيص</option>
+                            <option value="all">كل الفترات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="customDateContainer" style="display: none;">
+                        <label>من تاريخ:</label>
+                        <div class="date-input-group">
+                            <input type="date" id="startDate" onchange="applyCustomDateFilter()">
+                            <span>إلى</span>
+                            <input type="date" id="endDate" onchange="applyCustomDateFilter()">
+                        </div>
                     </div>
                 </div>
                 
-                <div>
-                    <div class="summary-box">
-                        <h3>💰 إجمالي المبيعات</h3>
-                        <p class="total-cost" id="totalSales">0 د.ل</p>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn btn-info" onclick="applyDateFilter()">🔍 عرض التقرير</button>
+                    <button class="btn btn-warning" onclick="resetFilters()">🔄 إعادة تعيين</button>
+                    <button class="btn btn-success" onclick="exportReport()">📥 تصدير التقرير</button>
+                </div>
+            </div>
+            
+            <!-- إحصائيات سريعة -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="label">إجمالي المشتريات</div>
+                    <div class="value" id="statsTotalPurchases">0 د.ل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">إجمالي المبيعات</div>
+                    <div class="value" id="statsTotalSales">0 د.ل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">صافي الربح</div>
+                    <div class="value" id="statsNetProfit">0 د.ل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">عدد العمليات</div>
+                    <div class="value" id="statsTransactions">0</div>
+                </div>
+            </div>
+            
+            <!-- تفاصيل الفترة -->
+            <div class="summary-box" style="background: #e8f5e9;">
+                <div class="grid-3">
+                    <div>
+                        <h4>📅 من تاريخ:</h4>
+                        <p id="displayStartDate">-</p>
                     </div>
-                    
-                    <div class="summary-box" style="background: #27ae60; color: white;">
-                        <h3 style="color: white;">💵 صافي الربح</h3>
-                        <p style="font-size: 2em; font-weight: bold;" id="netProfit">0 د.ل</p>
+                    <div>
+                        <h4>📅 إلى تاريخ:</h4>
+                        <p id="displayEndDate">-</p>
                     </div>
-                    
-                    <h3 style="margin: 20px 0 10px;">📋 سجل المبيعات</h3>
-                    <div class="stock-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>التاريخ</th>
-                                    <th>المنتج</th>
-                                    <th>الكمية</th>
-                                    <th>الربح</th>
-                                </tr>
-                            </thead>
-                            <tbody id="salesHistory">
-                                <!-- تملأ بالجافاسكربت -->
-                            </tbody>
-                        </table>
+                    <div>
+                        <h4>📊 نوع التقرير:</h4>
+                        <p id="displayReportType">الكل</p>
                     </div>
                 </div>
             </div>
             
-            <div style="margin-top: 20px; text-align: center;">
-                <button class="btn btn-warning" onclick="clearAllData()">🗑️ مسح كل البيانات</button>
+            <!-- جدول المشتريات -->
+            <div id="purchasesSection">
+                <h3 style="margin: 20px 0 10px; color: #8B4513;">📦 سجل المشتريات</h3>
+                <div class="stock-table" style="max-height: 400px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>المكون</th>
+                                <th>الكمية</th>
+                                <th>التكلفة</th>
+                                <th>سعر الكيلو</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchasesHistory">
+                            <!-- تملأ بالجافاسكربت -->
+                        </tbody>
+                        <tfoot id="purchasesTotal" style="background: #fdf5e6; font-weight: bold;">
+                            <tr>
+                                <td colspan="3" style="text-align: left;">الإجمالي:</td>
+                                <td id="totalPurchasesAmount">0 د.ل</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- جدول المبيعات -->
+            <div id="salesSection">
+                <h3 style="margin: 30px 0 10px; color: #8B4513;">💰 سجل المبيعات</h3>
+                <div class="stock-table" style="max-height: 400px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>المنتج</th>
+                                <th>الكمية</th>
+                                <th>تكلفة الشراء</th>
+                                <th>سعر البيع</th>
+                                <th>الإيرادات</th>
+                                <th>الربح</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesHistory">
+                            <!-- تملأ بالجافاسكربت -->
+                        </tbody>
+                        <tfoot id="salesTotal" style="background: #fdf5e6; font-weight: bold;">
+                            <tr>
+                                <td colspan="4" style="text-align: left;">الإجمالي:</td>
+                                <td id="totalSalesAmount">0 د.ل</td>
+                                <td id="totalRevenueAmount">0 د.ل</td>
+                                <td id="totalProfitAmount">0 د.ل</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- ملخص إضافي -->
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="summary-box">
+                    <h3>📊 تحليل المبيعات</h3>
+                    <div class="summary-row">
+                        <span>بسبوسة:</span>
+                        <span id="basbousaSummary">0 وحدة - 0 د.ل</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>كيك:</span>
+                        <span id="cakeSummary">0 وحدة - 0 د.ل</span>
+                    </div>
+                </div>
+                
+                <div class="summary-box">
+                    <h3>📈 مؤشرات الأداء</h3>
+                    <div class="summary-row">
+                        <span>متوسط الربح اليومي:</span>
+                        <span id="avgDailyProfit">0 د.ل</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>نسبة الربح:</span>
+                        <span id="profitMargin">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- أزرار إضافية -->
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="btn btn-warning" onclick="printReport()">🖨️ طباعة التقرير</button>
+                <button class="btn btn-danger" onclick="clearAllData()">🗑️ مسح كل البيانات</button>
             </div>
         </div>
     </div>
@@ -591,6 +785,11 @@
         // آخر الكميات المستخدمة للتكرار
         let lastBasbousaQuantities = {};
         let lastCakeQuantities = {};
+        
+        // متغيرات التصفية
+        let currentStartDate = null;
+        let currentEndDate = null;
+        let currentReportType = 'all';
         
         // المكونات الأساسية
         const basbousaIngredients = ['قشطة', 'كاكاو', 'بيض', 'سكر', 'فانيليا', 'نسكافي', 'زيت', 'سميد', 'بيكمبودر'];
@@ -1242,57 +1441,299 @@
             updateReports();
         }
         
-        // ==================== التقارير ====================
+        // ==================== شاشة التقرير المتطورة ====================
+        function updateReportFilters() {
+            const reportType = document.getElementById('reportType').value;
+            currentReportType = reportType;
+            applyDateFilter();
+        }
+        
+        function toggleCustomDate(show) {
+            const container = document.getElementById('customDateContainer');
+            if (show) {
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+            }
+        }
+        
+        function applyDateFilter() {
+            const period = document.getElementById('reportPeriod').value;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            switch(period) {
+                case 'today':
+                    currentStartDate = new Date(today);
+                    currentEndDate = new Date(today);
+                    currentEndDate.setHours(23, 59, 59, 999);
+                    toggleCustomDate(false);
+                    break;
+                    
+                case 'yesterday':
+                    currentStartDate = new Date(today);
+                    currentStartDate.setDate(currentStartDate.getDate() - 1);
+                    currentEndDate = new Date(currentStartDate);
+                    currentEndDate.setHours(23, 59, 59, 999);
+                    toggleCustomDate(false);
+                    break;
+                    
+                case 'week':
+                    currentStartDate = new Date(today);
+                    currentStartDate.setDate(currentStartDate.getDate() - 7);
+                    currentEndDate = new Date(today);
+                    currentEndDate.setHours(23, 59, 59, 999);
+                    toggleCustomDate(false);
+                    break;
+                    
+                case 'month':
+                    currentStartDate = new Date(today);
+                    currentStartDate.setMonth(currentStartDate.getMonth() - 1);
+                    currentEndDate = new Date(today);
+                    currentEndDate.setHours(23, 59, 59, 999);
+                    toggleCustomDate(false);
+                    break;
+                    
+                case 'year':
+                    currentStartDate = new Date(today);
+                    currentStartDate.setFullYear(currentStartDate.getFullYear() - 1);
+                    currentEndDate = new Date(today);
+                    currentEndDate.setHours(23, 59, 59, 999);
+                    toggleCustomDate(false);
+                    break;
+                    
+                case 'custom':
+                    toggleCustomDate(true);
+                    applyCustomDateFilter();
+                    return;
+                    
+                case 'all':
+                    currentStartDate = null;
+                    currentEndDate = null;
+                    toggleCustomDate(false);
+                    break;
+            }
+            
+            updateReports();
+        }
+        
+        function applyCustomDateFilter() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (startDate) {
+                currentStartDate = new Date(startDate);
+                currentStartDate.setHours(0, 0, 0, 0);
+            } else {
+                currentStartDate = null;
+            }
+            
+            if (endDate) {
+                currentEndDate = new Date(endDate);
+                currentEndDate.setHours(23, 59, 59, 999);
+            } else {
+                currentEndDate = null;
+            }
+            
+            updateReports();
+        }
+        
+        function resetFilters() {
+            document.getElementById('reportPeriod').value = 'all';
+            document.getElementById('reportType').value = 'all';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            toggleCustomDate(false);
+            currentStartDate = null;
+            currentEndDate = null;
+            currentReportType = 'all';
+            updateReports();
+        }
+        
+        function filterByDate(item) {
+            if (!currentStartDate && !currentEndDate) return true;
+            
+            const itemDate = new Date(item.date);
+            
+            if (currentStartDate && currentEndDate) {
+                return itemDate >= currentStartDate && itemDate <= currentEndDate;
+            } else if (currentStartDate) {
+                return itemDate >= currentStartDate;
+            } else if (currentEndDate) {
+                return itemDate <= currentEndDate;
+            }
+            
+            return true;
+        }
+        
+        function filterByType(item) {
+            if (currentReportType === 'all') return true;
+            if (currentReportType === 'purchases') return false; // هذا للمبيعات فقط
+            if (currentReportType === 'sales') return true; // هذا للمبيعات فقط
+            if (currentReportType === 'basbousa') return item.productType === 'basbousa';
+            if (currentReportType === 'cake') return item.productType === 'cake';
+            return true;
+        }
+        
         function updateReports() {
-            // إجمالي المشتريات
-            const totalPurchasesAmount = purchases.reduce((sum, p) => sum + p.cost, 0);
-            document.getElementById('totalPurchases').textContent = totalPurchasesAmount.toFixed(2) + ' د.ل';
+            // تصفية المشتريات
+            let filteredPurchases = purchases;
+            if (currentStartDate || currentEndDate) {
+                filteredPurchases = purchases.filter(filterByDate);
+            }
             
-            // إجمالي المبيعات والربح
-            const totalSalesAmount = sales.reduce((sum, s) => sum + s.revenue, 0);
-            const totalProfit = sales.reduce((sum, s) => sum + s.profit, 0);
+            // تصفية المبيعات
+            let filteredSales = sales;
+            if (currentStartDate || currentEndDate) {
+                filteredSales = sales.filter(filterByDate);
+            }
+            if (currentReportType !== 'all' && currentReportType !== 'purchases') {
+                filteredSales = filteredSales.filter(filterByType);
+            }
             
-            document.getElementById('totalSales').textContent = totalSalesAmount.toFixed(2) + ' د.ل';
-            document.getElementById('netProfit').textContent = totalProfit.toFixed(2) + ' د.ل';
+            // تحديث عرض التاريخ
+            document.getElementById('displayStartDate').textContent = 
+                currentStartDate ? currentStartDate.toLocaleDateString('ar-EG') : '-';
+            document.getElementById('displayEndDate').textContent = 
+                currentEndDate ? currentEndDate.toLocaleDateString('ar-EG') : '-';
             
-            // سجل المشتريات
+            const reportTypeNames = {
+                'all': 'الكل',
+                'purchases': 'المشتريات فقط',
+                'sales': 'المبيعات فقط',
+                'basbousa': 'بسبوسة فقط',
+                'cake': 'كيك فقط'
+            };
+            document.getElementById('displayReportType').textContent = reportTypeNames[currentReportType] || 'الكل';
+            
+            // إخفاء/إظهار الأقسام حسب نوع التقرير
+            const purchasesSection = document.getElementById('purchasesSection');
+            const salesSection = document.getElementById('salesSection');
+            
+            if (currentReportType === 'purchases') {
+                purchasesSection.style.display = 'block';
+                salesSection.style.display = 'none';
+            } else if (currentReportType === 'sales' || currentReportType === 'basbousa' || currentReportType === 'cake') {
+                purchasesSection.style.display = 'none';
+                salesSection.style.display = 'block';
+            } else {
+                purchasesSection.style.display = 'block';
+                salesSection.style.display = 'block';
+            }
+            
+            // ===== المشتريات =====
             const purchasesTbody = document.getElementById('purchasesHistory');
             purchasesTbody.innerHTML = '';
-            if (purchases.length === 0) {
-                purchasesTbody.innerHTML = '<tr><td colspan="4" style="padding: 15px;">لا توجد مشتريات</td></tr>';
+            
+            if (filteredPurchases.length === 0) {
+                purchasesTbody.innerHTML = '<tr><td colspan="5" style="padding: 20px;">لا توجد مشتريات في هذه الفترة</td></tr>';
             } else {
-                purchases.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
+                filteredPurchases.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(p => {
                     const date = new Date(p.date).toLocaleDateString('ar-EG');
+                    const pricePerKg = (p.cost / p.quantity).toFixed(2);
                     purchasesTbody.innerHTML += `
                         <tr>
                             <td>${date}</td>
                             <td>${p.ingredient}</td>
                             <td>${p.quantity.toFixed(3)} كجم</td>
                             <td>${p.cost.toFixed(2)} د.ل</td>
+                            <td>${pricePerKg} د.ل</td>
                         </tr>
                     `;
                 });
             }
             
-            // سجل المبيعات
+            // إجمالي المشتريات
+            const totalPurchases = filteredPurchases.reduce((sum, p) => sum + p.cost, 0);
+            document.getElementById('totalPurchasesAmount').textContent = totalPurchases.toFixed(2) + ' د.ل';
+            document.getElementById('statsTotalPurchases').textContent = totalPurchases.toFixed(2) + ' د.ل';
+            
+            // ===== المبيعات =====
             const salesTbody = document.getElementById('salesHistory');
             salesTbody.innerHTML = '';
-            if (sales.length === 0) {
-                salesTbody.innerHTML = '<tr><td colspan="4" style="padding: 15px;">لا توجد مبيعات</td></tr>';
+            
+            if (filteredSales.length === 0) {
+                salesTbody.innerHTML = '<tr><td colspan="7" style="padding: 20px;">لا توجد مبيعات في هذه الفترة</td></tr>';
             } else {
-                sales.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(s => {
+                filteredSales.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(s => {
                     const date = new Date(s.date).toLocaleDateString('ar-EG');
-                    const profitColor = s.profit >= 0 ? '#27ae60' : '#e74c3c';
+                    const profitClass = s.profit >= 0 ? 'profit-positive' : 'profit-negative';
                     salesTbody.innerHTML += `
                         <tr>
                             <td>${date}</td>
                             <td>${s.productName}</td>
                             <td>${s.quantity}</td>
-                            <td style="color: ${profitColor}; font-weight: bold;">${s.profit.toFixed(2)} د.ل</td>
+                            <td>${s.cost.toFixed(2)} د.ل</td>
+                            <td>${s.sellingPrice.toFixed(2)} د.ل</td>
+                            <td>${s.revenue.toFixed(2)} د.ل</td>
+                            <td style="color: ${s.profit >= 0 ? '#27ae60' : '#e74c3c'}; font-weight: bold;">${s.profit.toFixed(2)} د.ل</td>
                         </tr>
                     `;
                 });
             }
+            
+            // إجماليات المبيعات
+            const totalCost = filteredSales.reduce((sum, s) => sum + s.cost, 0);
+            const totalRevenue = filteredSales.reduce((sum, s) => sum + s.revenue, 0);
+            const totalProfit = filteredSales.reduce((sum, s) => sum + s.profit, 0);
+            
+            document.getElementById('totalSalesAmount').textContent = totalCost.toFixed(2) + ' د.ل';
+            document.getElementById('totalRevenueAmount').textContent = totalRevenue.toFixed(2) + ' د.ل';
+            document.getElementById('totalProfitAmount').textContent = totalProfit.toFixed(2) + ' د.ل';
+            
+            document.getElementById('statsTotalSales').textContent = totalRevenue.toFixed(2) + ' د.ل';
+            document.getElementById('statsNetProfit').textContent = totalProfit.toFixed(2) + ' د.ل';
+            document.getElementById('statsTransactions').textContent = filteredPurchases.length + filteredSales.length;
+            
+            // تحليل المبيعات
+            const basbousaSales = filteredSales.filter(s => s.productType === 'basbousa');
+            const cakeSales = filteredSales.filter(s => s.productType === 'cake');
+            
+            const basbousaUnits = basbousaSales.reduce((sum, s) => sum + s.quantity, 0);
+            const basbousaProfit = basbousaSales.reduce((sum, s) => sum + s.profit, 0);
+            
+            const cakeUnits = cakeSales.reduce((sum, s) => sum + s.quantity, 0);
+            const cakeProfit = cakeSales.reduce((sum, s) => sum + s.profit, 0);
+            
+            document.getElementById('basbousaSummary').innerHTML = 
+                `${basbousaUnits} وحدة - ${basbousaProfit.toFixed(2)} د.ل`;
+            document.getElementById('cakeSummary').innerHTML = 
+                `${cakeUnits} وحدة - ${cakeProfit.toFixed(2)} د.ل`;
+            
+            // مؤشرات الأداء
+            const daysDiff = currentStartDate && currentEndDate ? 
+                Math.ceil((currentEndDate - currentStartDate) / (1000 * 60 * 60 * 24)) + 1 : 1;
+            const avgDailyProfit = totalProfit / daysDiff;
+            document.getElementById('avgDailyProfit').textContent = avgDailyProfit.toFixed(2) + ' د.ل';
+            
+            const profitMargin = totalRevenue > 0 ? (totalProfit / totalRevenue * 100).toFixed(1) : 0;
+            document.getElementById('profitMargin').textContent = profitMargin + '%';
+        }
+        
+        // ==================== تصدير وطباعة ====================
+        function exportReport() {
+            let reportText = "تقرير معمل أم طارق للحلويات\n";
+            reportText += "==========================\n\n";
+            reportText += `الفترة: ${document.getElementById('displayStartDate').textContent} إلى ${document.getElementById('displayEndDate').textContent}\n`;
+            reportText += `نوع التقرير: ${document.getElementById('displayReportType').textContent}\n\n`;
+            
+            reportText += "ملخص:\n";
+            reportText += `إجمالي المشتريات: ${document.getElementById('statsTotalPurchases').textContent}\n`;
+            reportText += `إجمالي المبيعات: ${document.getElementById('statsTotalSales').textContent}\n`;
+            reportText += `صافي الربح: ${document.getElementById('statsNetProfit').textContent}\n\n`;
+            
+            alert('📥 سيتم نسخ التقرير إلى الحافظة');
+            
+            // نسخ التقرير إلى الحافظة
+            navigator.clipboard.writeText(reportText).then(() => {
+                alert('✅ تم نسخ التقرير');
+            }).catch(() => {
+                alert('❌ فشل النسخ');
+            });
+        }
+        
+        function printReport() {
+            window.print();
         }
         
         // ==================== مسح البيانات ====================
